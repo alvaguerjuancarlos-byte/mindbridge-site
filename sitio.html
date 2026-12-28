@@ -504,7 +504,7 @@
     </p>
     <button type="button" class="mb-play" onclick="abrirVideo()" aria-haspopup="dialog">
       <span class="mb-play-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
-      <span data-i18n="video.btn">Ver video</span><span class="mb-play-dur">2:18</span>
+      <span data-i18n="video.btn">Ver video</span><span class="mb-play-dur" data-i18n="video.dur">2:18</span>
     </button>
 
 
@@ -529,7 +529,7 @@
     </p>
     <button type="button" class="mb-play mb-play-b" onclick="abrirVideo()" aria-haspopup="dialog">
       <span class="mb-play-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
-      <span data-i18n="video.btn">Ver video</span><span class="mb-play-dur">2:18</span>
+      <span data-i18n="video.btn">Ver video</span><span class="mb-play-dur" data-i18n="video.dur">2:18</span>
     </button>
     </div>
     <div class="hb-map" aria-hidden="true">
@@ -1160,6 +1160,7 @@
       'heroB.cta1': `Hablemos`, 'heroB.cta2': `Ver casos de éxito`,
       'hero.sub': `Solucionar problemas de negocio requiere mucho más que tecnología.\n      Requiere entender el sistema completo — y saber exactamente dónde intervenir.`,
       'video.btn': 'Ver video',
+      'video.dur': '2:18',
       'banda1.quote': `"40 años transformando empresas clase mundial — desde adentro."`,
       'banda1.caption': `Juan Carlos Alvarez Guerrero · Fundador MindBridge`,
       'nosotros.eyebrow': `Nosotros`,
@@ -1240,7 +1241,8 @@
       'heroB.eyebrow': `Business diagnosis · AI · Systems thinking`, 'heroB.l1': `AI creates value`, 'heroB.l2': `when it knows`,
       'heroB.cta1': `Let's talk`, 'heroB.cta2': `See success stories`,
       'hero.sub': `Solving business problems takes far more than technology.\n      It takes understanding the whole system — and knowing exactly where to intervene.`,
-      'video.btn': 'Watch the video (in Spanish)',
+      'video.btn': 'Watch the video',
+      'video.dur': '2:03',
       'banda1.quote': `"40 years transforming world-class companies — from the inside."`,
       'banda1.caption': `Juan Carlos Alvarez Guerrero · Founder, MindBridge`,
       'nosotros.eyebrow': `About Us`,
@@ -2404,7 +2406,12 @@
 // ═══ VIDEO DE LA PORTADA ═══
 function abrirVideo() {
   var d = document.getElementById('mb-video'), v = document.getElementById('mb-video-el');
-  if (!d || typeof d.showModal !== 'function') { window.open('video/mindbridge-intro.mp4', '_blank'); return; }
+  var base = document.documentElement.lang === 'en' ? 'video/mindbridge-intro-en' : 'video/mindbridge-intro';   // versión en inglés (27-dic)
+  if (!d || typeof d.showModal !== 'function') { window.open(base + '.mp4', '_blank'); return; }
+  if (v.getAttribute('data-src') !== base) {   // cambia de idioma: otro video y otro póster
+    v.setAttribute('data-src', base); v.poster = base + '.jpg';
+    v.querySelector('source').src = base + '.mp4'; v.load();
+  }
   d.showModal();
   var p = v.play(); if (p && p.catch) p.catch(function () {});
 }
