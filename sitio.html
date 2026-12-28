@@ -220,6 +220,33 @@
 
   #hablemos { scroll-margin-top: 72px; }
 
+  /* ═══ BOTÓN DE VIDEO EN LA PORTADA + VENTANA ═══ */
+  .mb-play { display: inline-flex; align-items: center; gap: .7rem; padding: .5rem 1.15rem .5rem .5rem; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.06); color: #fff; cursor: pointer;
+    font: 600 14px 'Space Grotesk', sans-serif; letter-spacing: .02em; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    transition: background .25s, border-color .25s, transform .25s; position: relative; z-index: 2; }
+  .mb-play:hover { background: rgba(0,168,188,.20); border-color: rgba(125,220,232,.75); transform: translateY(-1px); }
+  .mb-play:focus-visible { outline: 2px solid var(--teal-light); outline-offset: 3px; }
+  .mb-play-ico { width: 34px; height: 34px; border-radius: 50%; background: var(--teal); display: grid; place-items: center; position: relative; flex: none; }
+  .mb-play-ico svg { margin-left: 2px; }
+  .mb-play-ico::after { content: ''; position: absolute; inset: 0; border-radius: 50%; animation: mbPlayPing 2.4s ease-out infinite; }
+  @keyframes mbPlayPing { 0% { box-shadow: 0 0 0 0 rgba(0,168,188,.55); } 70%, 100% { box-shadow: 0 0 0 14px rgba(0,168,188,0); } }
+  .mb-play-dur { font-weight: 500; color: rgba(255,255,255,.6); font-size: 13px; }
+  .hero-inner .mb-play { opacity: 0; animation: fadeUp .7s .5s forwards; }
+  .mb-play-b { opacity: 0; animation: fadeUp .7s .62s forwards; margin-top: -1rem; }
+  .mb-video { padding: 0; border: 0; background: #000; width: min(92vw, 1100px, calc(82vh * 16 / 9)); aspect-ratio: 16 / 9; border-radius: 14px;
+    position: fixed; inset: 0; margin: auto; max-width: none; max-height: none;
+    overflow: visible; box-shadow: 0 30px 80px rgba(0,0,0,.55); color: #fff;
+    transition: opacity .3s ease, transform .3s ease, overlay .3s allow-discrete, display .3s allow-discrete; }
+  .mb-video:not([open]) { opacity: 0; transform: scale(.96); }
+  @starting-style { .mb-video[open] { opacity: 0; transform: scale(.96) translateY(10px); } }
+  .mb-video::backdrop { background: rgba(5,15,25,.8); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .mb-video video { width: 100%; height: 100%; display: block; border-radius: 14px; background: #000; }
+  .mb-video-cerrar { position: absolute; top: -46px; right: 0; width: 36px; height: 36px; border-radius: 50%; cursor: pointer;
+    border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.08); color: #fff; font-size: 15px; line-height: 1; }
+  .mb-video-cerrar:hover { background: rgba(255,255,255,.18); }
+  @media (prefers-reduced-motion: reduce) { .mb-play-ico::after { animation: none; } .mb-video { transition: none; } }
+
   /* ═══ MOVIMIENTO 2026-12 · scroll, brillo de tarjetas y transiciones ═══ */
   /* 1 · Animaciones ligadas al scroll (solo navegadores que las soportan; si no, se ve igual que antes) */
   @supports (animation-timeline: view()) {
@@ -475,6 +502,10 @@
       Solucionar problemas de negocio requiere mucho más que tecnología.
       Requiere entender el sistema completo — y saber exactamente dónde intervenir.
     </p>
+    <button type="button" class="mb-play" onclick="abrirVideo()" aria-haspopup="dialog">
+      <span class="mb-play-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+      <span data-i18n="video.btn">Ver video</span><span class="mb-play-dur">2:18</span>
+    </button>
 
 
   </div>
@@ -496,6 +527,10 @@
       Solucionar problemas de negocio requiere mucho más que tecnología.
       Requiere entender el sistema completo — y saber exactamente dónde intervenir.
     </p>
+    <button type="button" class="mb-play mb-play-b" onclick="abrirVideo()" aria-haspopup="dialog">
+      <span class="mb-play-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+      <span data-i18n="video.btn">Ver video</span><span class="mb-play-dur">2:18</span>
+    </button>
     </div>
     <div class="hb-map" aria-hidden="true">
       <canvas id="hb-canvas"></canvas>
@@ -507,6 +542,14 @@
 
 
 
+
+<!-- VIDEO (se abre con el botón de la portada; no se descarga hasta que se pide) -->
+<dialog id="mb-video" class="mb-video" aria-label="Video MindBridge">
+  <button type="button" class="mb-video-cerrar" onclick="cerrarVideo()" aria-label="Cerrar">✕</button>
+  <video id="mb-video-el" controls playsinline preload="none" poster="video/mindbridge-intro.jpg">
+    <source src="video/mindbridge-intro.mp4" type="video/mp4">
+  </video>
+</dialog>
 
 <!-- NOSOTROS -->
 <section id="nosotros" style="background: var(--white); padding: 2cm 4rem 4rem 4rem; scroll-margin-top: 72px;">
@@ -1116,6 +1159,7 @@
       'heroB.eyebrow': `Diagnóstico de negocio · IA · Pensamiento sistémico`, 'heroB.l1': `La IA genera valor`, 'heroB.l2': `cuando entiende`,
       'heroB.cta1': `Hablemos`, 'heroB.cta2': `Ver casos de éxito`,
       'hero.sub': `Solucionar problemas de negocio requiere mucho más que tecnología.\n      Requiere entender el sistema completo — y saber exactamente dónde intervenir.`,
+      'video.btn': 'Ver video',
       'banda1.quote': `"40 años transformando empresas clase mundial — desde adentro."`,
       'banda1.caption': `Juan Carlos Alvarez Guerrero · Fundador MindBridge`,
       'nosotros.eyebrow': `Nosotros`,
@@ -1196,6 +1240,7 @@
       'heroB.eyebrow': `Business diagnosis · AI · Systems thinking`, 'heroB.l1': `AI creates value`, 'heroB.l2': `when it knows`,
       'heroB.cta1': `Let's talk`, 'heroB.cta2': `See success stories`,
       'hero.sub': `Solving business problems takes far more than technology.\n      It takes understanding the whole system — and knowing exactly where to intervene.`,
+      'video.btn': 'Watch the video (in Spanish)',
       'banda1.quote': `"40 years transforming world-class companies — from the inside."`,
       'banda1.caption': `Juan Carlos Alvarez Guerrero · Founder, MindBridge`,
       'nosotros.eyebrow': `About Us`,
@@ -2353,6 +2398,21 @@
     var grid = document.getElementById('casos-grid');
     transicion(function () { casoOriginal(card); }, cards.concat([grid && grid.nextElementSibling, document.getElementById('hablemos')]));
   };
+})();
+
+
+// ═══ VIDEO DE LA PORTADA ═══
+function abrirVideo() {
+  var d = document.getElementById('mb-video'), v = document.getElementById('mb-video-el');
+  if (!d || typeof d.showModal !== 'function') { window.open('video/mindbridge-intro.mp4', '_blank'); return; }
+  d.showModal();
+  var p = v.play(); if (p && p.catch) p.catch(function () {});
+}
+function cerrarVideo() { var d = document.getElementById('mb-video'); if (d && d.open) d.close(); }
+(function () {
+  var d = document.getElementById('mb-video'); if (!d) return;
+  d.addEventListener('close', function () { document.getElementById('mb-video-el').pause(); });
+  d.addEventListener('click', function (e) { if (e.target === d) cerrarVideo(); });   // clic fuera del video
 })();
 
 applyLanguage(currentLang);
